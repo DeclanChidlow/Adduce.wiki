@@ -1,5 +1,3 @@
-# Adduce standard
-
 ## Config file
 Each project needs its own directory with a conf.toml file, examples of  this conf can be found
 [here](https://github.com/toastxc/Adduce/blob/rss/config/index/conf.toml)
