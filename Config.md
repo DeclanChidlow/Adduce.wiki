@@ -1,5 +1,3 @@
-# Adduce Config
-
 ## Example
 [here](https://github.com/toastxc/Adduce/blob/rss/config/index/conf.toml)
 
