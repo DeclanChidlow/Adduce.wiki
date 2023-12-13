@@ -21,7 +21,7 @@ Currently the only supported exporting option is HTML. Once again, replace docum
 adduce feed publish document
 ```
 
-### RSS functionality
+## RSS functionality
 Adduce Feed also outputs an feed.rss file based on your content. With it comes some extra options for conf.toml that aren't yet handled by the wizard.
 
 This is what you will need to include in your configuration file.
