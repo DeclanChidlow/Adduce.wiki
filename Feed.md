@@ -21,5 +21,16 @@ Currently the only supported exporting option is HTML. Once again, replace docum
 adduce feed publish document
 ```
 
+### RSS functionality
+Adduce Feed also outputs an feed.rss file based on your content. With it comes some extra options for conf.toml that aren't yet handled by the wizard.
+
+This is what you will need to include in your configuration file.
+``` toml
+title = "RSS Feed Name"
+link = "https://example.com"
+description = "Brief description of the feed."
+```
+
+
 ## Advanced Usage
 For more complex workloads or advanced usage you can manually include some of [Adduce's standard configuration options](https://github.com/DeclanChidlow/Adduce/wiki/Config) in the conf.toml.
