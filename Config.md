@@ -1,23 +1,17 @@
-## Example
-[here](https://github.com/toastxc/Adduce/blob/rss/config/index/conf.toml)
-
-
 ## Feed vs Standard
-Both Adduce feed and Adduce standard use conf.toml files but they are handled differently
+Both Adduce feed and Adduce standard use TOML configuration files but they are handled differently.
 
 ### Standard
-- conf is per page
-- files are created manually
-- supports multiple markdown files
-- more configuration options
+- Configuration is per page
+- Files are created manually
+- Supports multiple markdown files
+- More configuration options
 
 ### Feed
-- generated using a wizard
-- contains 'universal' HTML and CSS, that are used in generating all documents
-- less options for config
-- is intended to be used by Adduce-Feed not the end user
+- Can be generated using a wizard
+- Contains 'universal' HTML and CSS, that are used in generating all documents
 
-## Main Conf fields 
+## Main Configuration fields 
 
 ### Style
 Style is an optional vector of strings, these strings are the path for CSS files
@@ -29,12 +23,6 @@ style = ["config/global/style.css"]
 Head is an optional vector of strings, these strings are the path for HTML files that will be placed in head
 ```toml
 head = ["config/global/head.html"]
-```
-
-### Author
-Headd is an optional string for crediting the author, note: this field currently does not do anything
-```toml
-author = 'ToastXC'
 ```
 
 ## Block Conf fields
@@ -62,7 +50,7 @@ text = "hello world!"
 ```toml
 [[main.block]]
 style = "html"
-text = "&lt;h1&gt;Hello i am HTML&lt;/h1&gt;"
+text = "<div>Hello, I am HTML</div>"
 ```
 
 #### Embedded Markdown
@@ -72,7 +60,7 @@ style = "md"
 text = "# hello world!"
 ```
 
-#### Special cases
+#### Special Cases
 ```toml
 [[main.block]]
 style = "br"
@@ -81,6 +69,6 @@ style = "br"
 #### Importing Files
 ```toml
 [[main.block]]
-style = "md"
 text = "config/hello.md"
+style = "md"
 ```
