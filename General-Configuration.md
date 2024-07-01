@@ -1,60 +1,89 @@
-## Feed vs Standard
-Both Adduce feed and Adduce standard use TOML configuration files but they are handled differently.
+Adduce uses TOML files for configuration. The configurations here apply to both the individual, and feed functionality.
 
-### Standard
-- Configuration is per page.
-- Files are created manually.
-- Supports multiple markdown files.
-- More configuration options.
+## Blocks
+To place content in Adduce, you need to use blocks. Blocks should be placed under `[main]`, and formatted as such:
 
-### Feed
-- Contains 'universal' HTML and CSS, that are used in generating all documents.
-- Can be managed through a CLI.
-
-## Block Conf fields
-
-### Schema
-main.block is the main vector for content of different kinds
-It can be used in different ways.
 ```toml
-
 [[main.block]]
-# properties
-
-[[main.block]]
-# properties
+key = "value"
 ```
 
-#### Text Block
+The order of the blocks in your file matters, as that is the order the content will be generated in the output file. All blocks will also be placed on a newline.
+
+### Inline Blocks
+
+#### Text
+Inline text will contain the content but be wrapped in the contents of the format. For example, the bellow would output `<p>Hello World</p>`.
+
 ```toml
 [[main.block]]
-style = "h1"
-text = "hello world!"
+format = "p"
+content = "Hello World"
 ```
 
-#### Embedded HTML
+You can also include an id on the tag by specifying one. The bellow would output `<p id="example">Hello World</p>`.
+
 ```toml
 [[main.block]]
-style = "html"
-text = "<div>Hello, I am HTML</div>"
+format = "p"
+id = "example"
+content = "Hello World"
 ```
 
-#### Embedded Markdown
+#### HTML
+Inline HTML content will be untouched and outputted as is.
+
 ```toml
 [[main.block]]
-style = "md"
-text = "# hello world!"
+format = "html"
+content = "<p>Hello World</p>"
+```
+
+#### Markdown
+Inline markdown content will be parsed and outputted as HTML.
+
+```toml
+[[main.block]]
+format = "md"
+content = "# Hello World"
 ```
 
 #### Special Cases
+These are special items included for convenience.
+
+##### Line Break
+This will add a `<br/>` to your output HTML.
+
 ```toml
 [[main.block]]
-style = "br"
+format = "br"
 ```
 
-#### Importing Files
+##### Horizontal Rule
+This will add a `<hr/>` to your output HTML.
+
 ```toml
 [[main.block]]
-text = "config/hello.md"
+format = "hr"
+```
+
+### Imported Blocks
+These will import a file into your output HTML.
+
+#### Imported HTML
+Imported HTML files will be untouched and outputted as is.
+
+```toml
+[[main.block]]
+style = "html"
+content_file = "example.html"
+```
+
+#### Imported Markdown
+Imported markdown files will be parsed and outputted as HTML.
+
+```toml
+[[main.block]]
 style = "md"
+content_file = "example.md"
 ```
