@@ -1,22 +1,47 @@
-## Config file
-When using standard, each page needs its own directory with a TOML file. An example of a conf.toml for a page is the [index page for the Adduce site](https://github.com/DeclanChidlow/Adduce/blob/gh-pages/config/pages/index/conf.toml)
+Adduce's individual functionality is for creating standalone pages with their own structure.
 
-## Generating HTML using the Adduce CLI
-`-c` represents the config directory.
-`-n` represents the output file name.
-`-o` represents the output directory
+To create a page, simply make a `conf.toml` and fill it in accordance with the [General Configuration documentation](https://github.com/DeclanChidlow/Adduce/wiki/General-Configuration).
 
+## Outputting a Page
+Individual Adduce pages are generated using the CLI. The CLI takes three arguments:
+- `-c`/`--config` represents the directory containing the configuration file.
+- `-n`/`--name` represents the desired name for the output file.
+- `-o`/`--output` represents the desired output directory.
+
+This will spit out a compiled HTML page. To do this en masse, we recommend writing a BASH script such as this:
 ```bash
-adduce -c config/index -n index.html -o output
+#!/usr/bin/env bash
+
+pages=(
+    "pages/index index.html"
+    "pages/contact contact.html"
+    "pages/about about.html"
+)
+
+for page_config in "${pages[@]}"; do
+    page="${page_config%% *}"
+    name="${page_config#* }"
+    adduce -c "$page" -n "$name" -o output
+done
 ```
 
-## Multipage usage
-Adduce is intended to be used in a BASH script. Here is an example of generating multiple pages.
+## Example
+A fresh directory called `index/` containing three files:
+- `conf.toml`
+- `head.html`
+- `index.md`
 
-```bash
-#!/bin/bash
-adduce -c config/index -n index.html -o output
-adduce -c config/about -n about.html -o output
-adduce -c config/contact -n contact.html -o output
-adduce -c config/404 -n 404.html -o output
+The contents of `conf.toml` should be as such:
+```toml
+[main]
+
+[[main.block]]
+format = "html"
+content_file = "index/head.html"
+
+[[main.block]]
+format = "md"
+content_file = "index/index.md"
 ```
+
+After running `adduce -c index -n index.html -o index` from the parent of the directory, a file containing both `head.html` and `index.md`, compiled to HTML, will be exported to `index.html` within the `index/` directory.
