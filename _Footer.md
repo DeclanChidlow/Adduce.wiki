@@ -1,1 +1,1 @@
-Adduce | [Website](https://adduce.vale.rocks) | [Source Code](https://github.com/DeclanChidlow/Adduce)
+Adduce | [Website](https://adduce.vale.rocks) | [Source Code](https://github.com/DeclanChidlow/Adduce) | [Crate](https://crates.io/crates/adduce)
