@@ -1,10 +1,10 @@
-Adduce is a static site generator used for the creation of websites. This wiki is split into three main sections. These sections are:
+Adduce is a static site generator used for the creation of websites. This documentation is split into three main sections. These sections are:
 
-### [Configuration](https://github.com/DeclanChidlow/Adduce/wiki/Config)
-For learning about how to structure configuration files.
+## [General Configuration](/General-Configuration)
+This regards the `conf.toml` files used throughout Adduce.
 
-### [Standard](https://github.com/DeclanChidlow/Adduce/wiki/Standard)
-For using the standard functionality of Adduce.
+## [Individual](/Individual)
+This regards the functionality for building individual pages.
 
-### [Feed](https://github.com/DeclanChidlow/Adduce/wiki/Feed)
-For using the feeds functionality of Adduce.
+## [Feed](/Feed)
+This regards the creation of pages that share a configuration, such as blogs.
