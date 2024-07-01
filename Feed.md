@@ -1,36 +1,46 @@
-Adduce feed is a managed version of Adduce, with the purpose of creating blogs or other simple documents. Most of the same functionality of Adduce is in Adduce feed but not all.
+The feed functionality is a subset of Adduce with a slightly different configuration to facilitate the creation of pages with repeated contents, such as blogs.
 
-## Generate Feed Configuration
-While it is possible to create your own config by hand, it is much easier to use Adduce's inbuilt wizard. Unlike Standard, Feed uses one config file for all documents. To create a config with the wizard, you can use the bellow commands. 
+## Initial Configuration
+Adduce's feed functionality expects two folders, `documents/` and `export/`. These can be generated with `adduce feed establish`. You then need to create a `conf.toml` in the directory containing these folders.
 
-```bash
-adduce feed conf generate
+An example contents would be:
+```toml
+[main]
+
+[[main.block]]
+format = "html"
+content_file = "head.html"
 ```
 
-## Create and Manage Documents
-Adduce feed only supports one editable markdown file per document. A new document can be set using the bellow command. Replace document with your chosen document name.
+This would import a HTML file called `head.html` and place it at the top of any exported document.
 
-```bash
-adduce feed new document
-```
+## Create Document
+To create a new document, ensure you are in the folder containing your `documents/` and `export/` folder and `conf.toml` file. You can run `adduce feed new <document_name>`, substituting '<document_name>' for your chosen document name. This will create a new markdown document within `documents/`.
 
-## Publish Document
-Currently the only supported exporting option is HTML. Once again, replace document with your chosen document name.
+## Edit Document
+You can edit a document with `adduce feed edit <document_name>`. This will open the document in your system's preferred editor. On Windows this will always be Notepad. On Unix systems it will query your `$EDITOR` environment variable. Once finished editing, simply save the document.
 
-```bash
-adduce feed publish document
-```
+## Export Document
+You can export your document to a HTML file by running `adduce feed export <document_name>`. It will be outputted to the `export/` folder.
 
-## RSS functionality
-Adduce Feed also outputs an feed.rss file based on your content. With it comes some extra options for conf.toml that aren't yet handled by the wizard.
+## Remove Document
+To remove/delete a document, you can run `adduce feed remove <document_name>`. This will delete both the input file from `documents/` and the exported file from `export/`.
 
-This is what you will need to include in your configuration file.
+## Search Documents
+To search through your created documents, you can run `adduce feed search <query>`. It will provide a list of any found documents.
+
+## Atom Syndication Feed
+Optionally, you can generate an Atom feed of your documents. To do this, you need to add some extra information to the top of your `conf.toml` file like bellow.
+
 ``` toml
-title = "RSS Feed Name"
-link = "https://example.com"
-description = "Brief description of the feed."
+title = "Feed Name" # (required) Title of the feed
+id = "https://example.com" # (required) Unique identifier of the feed
+icon = "icon.png" # A square image that represents your feed
+logo = "logo.png" # Should have a ratio of 2:1
+rights = "Copyright" # Human readable information of rights held over feed
+subtitle = "A description of the feed"
+base = "https://example.com" # A base URL for any relative links
+lang = "en" # The language the feed is written in
 ```
 
-
-## Advanced Usage
-For more complex workloads or advanced usage you can manually include some of [Adduce's standard configuration options](https://github.com/DeclanChidlow/Adduce/wiki/Config) in the conf.toml.
+Once you've updated the configuration file, run `adduce feed atom`. It'll output the Atom feed to `export/feed.xml`.
