@@ -10,9 +10,16 @@ An example contents would be:
 [[main.block]]
 format = "html"
 content_file = "head.html"
+
+[[main.block]]
+format = "document"
+
+[[main.block]]
+format = "html"
+content_file = "footer.html"
 ```
 
-This would import a HTML file called `head.html` and place it at the top of any exported document.
+This would import HTML files called `head.html` and `footer.html` and place them at the top and bottom of any exported document respectively. The block with `format = "document"` represents where the document's contents will be placed. If absent, the content will be placed at the bottom of the exported document.
 
 ## Create Document
 To create a new document, ensure you are in the folder containing your `documents/` and `export/` folder and `conf.toml` file. You can run `adduce feed new <document_name>`, substituting '<document_name>' for your chosen document name. This will create a new markdown document within `documents/`.
