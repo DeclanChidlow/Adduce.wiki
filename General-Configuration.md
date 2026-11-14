@@ -1,5 +1,34 @@
 Adduce uses TOML files for configuration. The configurations here apply to both the individual, and feed functionality.
 
+## Document Output
+Adduce outputs a complete HTML document, including the document `head` and `body`. A UTF-8 charset is added automatically when one is not specified, and `lang` sets the document language.
+
+```toml
+lang = "en"
+```
+
+Head content can be added with `head`, which accepts a list of HTML files:
+
+```toml
+head = ["head.html"]
+```
+
+Alternatively, use blocks under `[head]`:
+
+```toml
+[head]
+
+[[head.block]]
+format = "html"
+content_file = "head.html"
+```
+
+CSS files listed in `style` are inlined in a `<style>` element in the head:
+
+```toml
+style = ["style.css"]
+```
+
 ## Blocks
 To place content in Adduce, you need to use blocks. Blocks should be placed under `[main]`, and formatted as such:
 
@@ -9,6 +38,8 @@ key = "value"
 ```
 
 The order of the blocks in your file matters, as that is the order the content will be generated in the output file. All blocks will also be placed on a newline.
+
+`main.block` is optional, and `format` defaults to `html` when omitted.
 
 ### Inline Blocks
 
@@ -67,6 +98,8 @@ This will add a `<hr/>` to your output HTML.
 format = "hr"
 ```
 
+Other void elements, such as `img` and `meta`, can also be used as `format` values.
+
 ### Imported Blocks
 These will import a file into your output HTML.
 
@@ -75,7 +108,7 @@ Imported HTML files will be untouched and outputted as is.
 
 ```toml
 [[main.block]]
-style = "html"
+format = "html"
 content_file = "example.html"
 ```
 
@@ -84,6 +117,6 @@ Imported markdown files will be parsed and outputted as HTML.
 
 ```toml
 [[main.block]]
-style = "md"
+format = "md"
 content_file = "example.md"
 ```

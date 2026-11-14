@@ -28,7 +28,7 @@ To create a new document, ensure you are in the folder containing your `document
 You can edit a document with `adduce feed edit <document_name>`. This will open the document in your system's preferred editor. On Windows this will always be Notepad. On Unix systems it will query your `$EDITOR` environment variable. Once finished editing, simply save the document.
 
 ## Export Document
-You can export your document to a HTML file by running `adduce feed export <document_name>`. It will be outputted to the `export/` folder.
+You can export your document to a HTML file by running `adduce feed export <document_name>`. It will be outputted to the `export/` folder as a complete HTML document.
 
 ## Remove Document
 To remove/delete a document, you can run `adduce feed remove <document_name>`. This will delete both the input file from `documents/` and the exported file from `export/`.
@@ -49,5 +49,7 @@ subtitle = "A description of the feed"
 base = "https://example.com" # A base URL for any relative links
 lang = "en" # The language the feed is written in
 ```
+
+The feed is generated from the HTML files in `export/`. Adduce reads each document's title, description, canonical URL, publication and modification dates, authors, and categories from `<title>` and `<meta>` tags, including Open Graph and `article:` metadata. Entries are sorted newest first by their updated time.
 
 Once you've updated the configuration file, run `adduce feed atom`. It'll output the Atom feed to `export/feed.xml`.

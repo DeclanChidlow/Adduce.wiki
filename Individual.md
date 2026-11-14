@@ -3,12 +3,14 @@ Adduce's individual functionality is for creating standalone pages with their ow
 To create a page, simply make a `conf.toml` and fill it in accordance with the [General Configuration documentation](https://github.com/DeclanChidlow/Adduce/wiki/General-Configuration).
 
 ## Outputting a Page
-Individual Adduce pages are generated using the CLI. The CLI takes three arguments:
+Individual Adduce pages are generated using the CLI. The CLI takes the following arguments:
 - `-c`/`--config` represents the directory containing the configuration file.
 - `-n`/`--name` represents the desired name for the output file.
 - `-o`/`--output` represents the desired output directory.
+- `-h`/`--help` displays usage information.
+- `-V`/`--version` displays the Adduce version.
 
-This will spit out a compiled HTML page. To do this en masse, we recommend writing a BASH script such as this:
+This will produce a complete HTML document. To do this en masse, we recommend writing a BASH script such as this:
 ```bash
 #!/usr/bin/env bash
 
